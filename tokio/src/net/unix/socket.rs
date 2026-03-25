@@ -127,7 +127,7 @@ impl UnixSocket {
             target_os = "freebsd",
             target_os = "fuchsia",
             target_os = "illumos",
-            target_os = "linux",
+            any(target_os = "linux", target_os = "runixos"),
             target_os = "netbsd",
             target_os = "openbsd"
         ))]
@@ -139,7 +139,7 @@ impl UnixSocket {
             target_os = "freebsd",
             target_os = "fuchsia",
             target_os = "illumos",
-            target_os = "linux",
+            any(target_os = "linux", target_os = "runixos"),
             target_os = "netbsd",
             target_os = "openbsd"
         )))]

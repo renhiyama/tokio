@@ -1194,7 +1194,7 @@ impl TcpStream {
     /// # }
     /// ```
     #[cfg(any(
-        target_os = "linux",
+        any(target_os = "linux", target_os = "runixos"),
         target_os = "android",
         target_os = "fuchsia",
         target_os = "cygwin",
@@ -1202,7 +1202,7 @@ impl TcpStream {
     #[cfg_attr(
         docsrs,
         doc(cfg(any(
-            target_os = "linux",
+            any(target_os = "linux", target_os = "runixos"),
             target_os = "android",
             target_os = "fuchsia",
             target_os = "cygwin"
@@ -1234,7 +1234,7 @@ impl TcpStream {
     /// # }
     /// ```
     #[cfg(any(
-        target_os = "linux",
+        any(target_os = "linux", target_os = "runixos"),
         target_os = "android",
         target_os = "fuchsia",
         target_os = "cygwin",
@@ -1242,7 +1242,7 @@ impl TcpStream {
     #[cfg_attr(
         docsrs,
         doc(cfg(any(
-            target_os = "linux",
+            any(target_os = "linux", target_os = "runixos"),
             target_os = "android",
             target_os = "fuchsia",
             target_os = "cygwin"

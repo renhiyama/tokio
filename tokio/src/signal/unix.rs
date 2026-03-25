@@ -17,10 +17,10 @@ use std::io::{self, Error, ErrorKind, Write};
 use std::sync::OnceLock;
 use std::task::{Context, Poll};
 
-#[cfg(not(any(target_os = "linux", target_os = "illumos")))]
+#[cfg(not(any(any(target_os = "linux", target_os = "runixos"), target_os = "illumos")))]
 pub(crate) struct OsStorage([SignalInfo; 33]);
 
-#[cfg(any(target_os = "linux", target_os = "illumos"))]
+#[cfg(any(any(target_os = "linux", target_os = "runixos"), target_os = "illumos"))]
 pub(crate) struct OsStorage(Box<[SignalInfo]>);
 
 impl OsStorage {
@@ -32,13 +32,13 @@ impl OsStorage {
 impl Default for OsStorage {
     fn default() -> Self {
         // There are reliable signals ranging from 1 to 33 available on every Unix platform.
-        #[cfg(not(any(target_os = "linux", target_os = "illumos")))]
+        #[cfg(not(any(any(target_os = "linux", target_os = "runixos"), target_os = "illumos")))]
         let inner = std::array::from_fn(|_| SignalInfo::default());
 
         // On Linux and illumos, there are additional real-time signals
         // available. (This is also likely true on Solaris, but this should be
         // verified before being enabled.)
-        #[cfg(any(target_os = "linux", target_os = "illumos"))]
+        #[cfg(any(any(target_os = "linux", target_os = "runixos"), target_os = "illumos"))]
         let inner = std::iter::repeat_with(SignalInfo::default)
             .take(libc::SIGRTMAX() as usize)
             .collect();

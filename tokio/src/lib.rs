@@ -487,7 +487,7 @@ compile_error!("The `taskdump` feature requires `--cfg tokio_unstable`.");
     feature = "taskdump",
     not(doc),
     not(all(
-        target_os = "linux",
+        any(target_os = "linux", target_os = "runixos"),
         any(target_arch = "aarch64", target_arch = "x86", target_arch = "x86_64")
     ))
 ))]

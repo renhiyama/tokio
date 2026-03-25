@@ -56,7 +56,7 @@ pub(crate) struct Handle {
         feature = "io-uring",
         feature = "rt",
         feature = "fs",
-        target_os = "linux",
+        any(target_os = "linux", target_os = "runixos"),
     ))]
     pub(crate) uring_context: Mutex<UringContext>,
 
@@ -65,7 +65,7 @@ pub(crate) struct Handle {
         feature = "io-uring",
         feature = "rt",
         feature = "fs",
-        target_os = "linux",
+        any(target_os = "linux", target_os = "runixos"),
     ))]
     pub(crate) uring_probe: OnceCell<Option<io_uring::Probe>>,
 }
@@ -140,7 +140,7 @@ impl Driver {
                 feature = "io-uring",
                 feature = "rt",
                 feature = "fs",
-                target_os = "linux",
+                any(target_os = "linux", target_os = "runixos"),
             ))]
             uring_context: Mutex::new(UringContext::new()),
             #[cfg(all(
@@ -148,7 +148,7 @@ impl Driver {
                 feature = "io-uring",
                 feature = "rt",
                 feature = "fs",
-                target_os = "linux",
+                any(target_os = "linux", target_os = "runixos"),
             ))]
             uring_probe: OnceCell::new(),
         };
@@ -227,7 +227,7 @@ impl Driver {
             feature = "io-uring",
             feature = "rt",
             feature = "fs",
-            target_os = "linux",
+            any(target_os = "linux", target_os = "runixos"),
         ))]
         {
             let mut guard = handle.get_uring().lock();

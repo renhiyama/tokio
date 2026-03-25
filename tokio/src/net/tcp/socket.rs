@@ -168,7 +168,7 @@ impl TcpSocket {
             target_os = "freebsd",
             target_os = "fuchsia",
             target_os = "illumos",
-            target_os = "linux",
+            any(target_os = "linux", target_os = "runixos"),
             target_os = "netbsd",
             target_os = "openbsd"
         ))]
@@ -180,7 +180,7 @@ impl TcpSocket {
             target_os = "freebsd",
             target_os = "fuchsia",
             target_os = "illumos",
-            target_os = "linux",
+            any(target_os = "linux", target_os = "runixos"),
             target_os = "netbsd",
             target_os = "openbsd"
         )))]
@@ -524,7 +524,7 @@ impl TcpSocket {
         target_os = "dragonfly",
         target_os = "freebsd",
         target_os = "fuchsia",
-        target_os = "linux",
+        any(target_os = "linux", target_os = "runixos"),
         target_os = "macos",
         target_os = "netbsd",
         target_os = "openbsd",
@@ -537,7 +537,7 @@ impl TcpSocket {
             target_os = "dragonfly",
             target_os = "freebsd",
             target_os = "fuchsia",
-            target_os = "linux",
+            any(target_os = "linux", target_os = "runixos"),
             target_os = "macos",
             target_os = "netbsd",
             target_os = "openbsd",
@@ -562,7 +562,7 @@ impl TcpSocket {
         target_os = "dragonfly",
         target_os = "freebsd",
         target_os = "fuchsia",
-        target_os = "linux",
+        any(target_os = "linux", target_os = "runixos"),
         target_os = "macos",
         target_os = "netbsd",
         target_os = "openbsd",
@@ -575,7 +575,7 @@ impl TcpSocket {
             target_os = "dragonfly",
             target_os = "freebsd",
             target_os = "fuchsia",
-            target_os = "linux",
+            any(target_os = "linux", target_os = "runixos"),
             target_os = "macos",
             target_os = "netbsd",
             target_os = "openbsd",
@@ -704,10 +704,10 @@ impl TcpSocket {
     /// Gets the value for the `SO_BINDTODEVICE` option on this socket
     ///
     /// This value gets the socket binded device's interface name.
-    #[cfg(any(target_os = "android", target_os = "fuchsia", target_os = "linux",))]
+    #[cfg(any(target_os = "android", target_os = "fuchsia", any(target_os = "linux", target_os = "runixos"),))]
     #[cfg_attr(
         docsrs,
-        doc(cfg(any(target_os = "android", target_os = "fuchsia", target_os = "linux",)))
+        doc(cfg(any(target_os = "android", target_os = "fuchsia", any(target_os = "linux", target_os = "runixos"),)))
     )]
     pub fn device(&self) -> io::Result<Option<Vec<u8>>> {
         self.inner.device()
@@ -720,10 +720,10 @@ impl TcpSocket {
     /// works for some socket types, particularly `AF_INET` sockets.
     ///
     /// If `interface` is `None` or an empty string it removes the binding.
-    #[cfg(any(target_os = "android", target_os = "fuchsia", target_os = "linux"))]
+    #[cfg(any(target_os = "android", target_os = "fuchsia", any(target_os = "linux", target_os = "runixos")))]
     #[cfg_attr(
         docsrs,
-        doc(cfg(all(any(target_os = "android", target_os = "fuchsia", target_os = "linux"))))
+        doc(cfg(all(any(target_os = "android", target_os = "fuchsia", any(target_os = "linux", target_os = "runixos")))))
     )]
     pub fn bind_device(&self, interface: Option<&[u8]>) -> io::Result<()> {
         self.inner.bind_device(interface)

@@ -32,7 +32,7 @@ impl UCred {
 }
 
 #[cfg(any(
-    target_os = "linux",
+    any(target_os = "linux", target_os = "runixos"),
     target_os = "redox",
     target_os = "android",
     target_os = "openbsd",
@@ -66,7 +66,7 @@ pub(crate) use self::impl_aix::get_peer_cred;
 pub(crate) use self::impl_noproc::get_peer_cred;
 
 #[cfg(any(
-    target_os = "linux",
+    any(target_os = "linux", target_os = "runixos"),
     target_os = "redox",
     target_os = "android",
     target_os = "openbsd",
@@ -82,7 +82,7 @@ pub(crate) mod impl_linux {
     #[cfg(target_os = "openbsd")]
     use libc::sockpeercred as ucred;
     #[cfg(any(
-        target_os = "linux",
+        any(target_os = "linux", target_os = "runixos"),
         target_os = "redox",
         target_os = "android",
         target_os = "haiku",

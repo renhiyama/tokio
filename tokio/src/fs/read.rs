@@ -61,7 +61,7 @@ pub async fn read(path: impl AsRef<Path>) -> io::Result<Vec<u8>> {
         feature = "io-uring",
         feature = "rt",
         feature = "fs",
-        target_os = "linux"
+        any(target_os = "linux", target_os = "runixos")
     ))]
     {
         use crate::fs::read_uring;

@@ -146,7 +146,7 @@ macro_rules! cfg_io_driver {
                     feature = "io-uring",
                     feature = "rt",
                     feature = "fs",
-                    target_os = "linux"
+                    any(target_os = "linux", target_os = "runixos")
                 )
             ))]
             #[cfg_attr(docsrs, doc(cfg(any(
@@ -158,7 +158,7 @@ macro_rules! cfg_io_driver {
                     feature = "io-uring",
                     feature = "rt",
                     feature = "fs",
-                    target_os = "linux"
+                    any(target_os = "linux", target_os = "runixos")
                 )
             ))))]
             $item
@@ -178,7 +178,7 @@ macro_rules! cfg_io_driver_impl {
                     feature = "io-uring",
                     feature = "rt",
                     feature = "fs",
-                    target_os = "linux"
+                    any(target_os = "linux", target_os = "runixos")
                 )
             ))]
             $item
@@ -198,7 +198,7 @@ macro_rules! cfg_not_io_driver {
                     feature = "io-uring",
                     feature = "rt",
                     feature = "fs",
-                    target_os = "linux"
+                    any(target_os = "linux", target_os = "runixos")
                 )
             )))]
             $item
@@ -338,7 +338,7 @@ macro_rules! cfg_net_or_uring {
                     feature = "io-uring",
                     feature = "rt",
                     feature = "fs",
-                    target_os = "linux",
+                    any(target_os = "linux", target_os = "runixos"),
                 )
             ))]
             #[cfg_attr(
@@ -350,7 +350,7 @@ macro_rules! cfg_net_or_uring {
                         feature = "io-uring",
                         feature = "rt",
                         feature = "fs",
-                        target_os = "linux",
+                        any(target_os = "linux", target_os = "runixos"),
                     )
                 )))
             )]
@@ -501,7 +501,7 @@ macro_rules! cfg_taskdump {
                 tokio_unstable,
                 feature = "taskdump",
                 feature = "rt",
-                target_os = "linux",
+                any(target_os = "linux", target_os = "runixos"),
                 any(
                     target_arch = "aarch64",
                     target_arch = "x86",
@@ -520,7 +520,7 @@ macro_rules! cfg_not_taskdump {
                 tokio_unstable,
                 feature = "taskdump",
                 feature = "rt",
-                target_os = "linux",
+                any(target_os = "linux", target_os = "runixos"),
                 any(
                     target_arch = "aarch64",
                     target_arch = "x86",
@@ -705,7 +705,7 @@ macro_rules! cfg_io_uring {
                 feature = "io-uring",
                 feature = "rt",
                 feature = "fs",
-                target_os = "linux",
+                any(target_os = "linux", target_os = "runixos"),
             ))]
             $item
         )*

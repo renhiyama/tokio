@@ -32,7 +32,7 @@ pub async fn write(path: impl AsRef<Path>, contents: impl AsRef<[u8]>) -> io::Re
         feature = "io-uring",
         feature = "rt",
         feature = "fs",
-        target_os = "linux"
+        any(target_os = "linux", target_os = "runixos")
     ))]
     {
         let handle = crate::runtime::Handle::current();
@@ -53,7 +53,7 @@ pub async fn write(path: impl AsRef<Path>, contents: impl AsRef<[u8]>) -> io::Re
     feature = "io-uring",
     feature = "rt",
     feature = "fs",
-    target_os = "linux"
+    any(target_os = "linux", target_os = "runixos")
 ))]
 async fn write_uring(path: &Path, mut buf: OwnedBuf) -> io::Result<()> {
     use crate::{fs::OpenOptions, runtime::driver::op::Op};

@@ -352,7 +352,7 @@ impl Runtime {
             tokio_unstable,
             feature = "taskdump",
             feature = "rt",
-            target_os = "linux",
+            any(target_os = "linux", target_os = "runixos"),
             any(target_arch = "aarch64", target_arch = "x86", target_arch = "x86_64")
         ))]
         let future = super::task::trace::Trace::root(future);

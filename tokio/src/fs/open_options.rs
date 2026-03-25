@@ -97,7 +97,7 @@ enum Kind {
         feature = "io-uring",
         feature = "rt",
         feature = "fs",
-        target_os = "linux"
+        any(target_os = "linux", target_os = "runixos")
     ))]
     Uring(UringOpenOptions),
 }
@@ -125,7 +125,7 @@ impl OpenOptions {
             feature = "io-uring",
             feature = "rt",
             feature = "fs",
-            target_os = "linux"
+            any(target_os = "linux", target_os = "runixos")
         ))]
         let inner = Kind::Uring(UringOpenOptions::new());
         #[cfg(not(all(
@@ -133,7 +133,7 @@ impl OpenOptions {
             feature = "io-uring",
             feature = "rt",
             feature = "fs",
-            target_os = "linux"
+            any(target_os = "linux", target_os = "runixos")
         )))]
         let inner = Kind::Std(StdOpenOptions::new());
 
@@ -175,7 +175,7 @@ impl OpenOptions {
                 feature = "io-uring",
                 feature = "rt",
                 feature = "fs",
-                target_os = "linux"
+                any(target_os = "linux", target_os = "runixos")
             ))]
             Kind::Uring(opts) => {
                 opts.read(read);
@@ -219,7 +219,7 @@ impl OpenOptions {
                 feature = "io-uring",
                 feature = "rt",
                 feature = "fs",
-                target_os = "linux"
+                any(target_os = "linux", target_os = "runixos")
             ))]
             Kind::Uring(opts) => {
                 opts.write(write);
@@ -292,7 +292,7 @@ impl OpenOptions {
                 feature = "io-uring",
                 feature = "rt",
                 feature = "fs",
-                target_os = "linux"
+                any(target_os = "linux", target_os = "runixos")
             ))]
             Kind::Uring(opts) => {
                 opts.append(append);
@@ -339,7 +339,7 @@ impl OpenOptions {
                 feature = "io-uring",
                 feature = "rt",
                 feature = "fs",
-                target_os = "linux"
+                any(target_os = "linux", target_os = "runixos")
             ))]
             Kind::Uring(opts) => {
                 opts.truncate(truncate);
@@ -389,7 +389,7 @@ impl OpenOptions {
                 feature = "io-uring",
                 feature = "rt",
                 feature = "fs",
-                target_os = "linux"
+                any(target_os = "linux", target_os = "runixos")
             ))]
             Kind::Uring(opts) => {
                 opts.create(create);
@@ -446,7 +446,7 @@ impl OpenOptions {
                 feature = "io-uring",
                 feature = "rt",
                 feature = "fs",
-                target_os = "linux"
+                any(target_os = "linux", target_os = "runixos")
             ))]
             Kind::Uring(opts) => {
                 opts.create_new(create_new);
@@ -525,7 +525,7 @@ impl OpenOptions {
                 feature = "io-uring",
                 feature = "rt",
                 feature = "fs",
-                target_os = "linux"
+                any(target_os = "linux", target_os = "runixos")
             ))]
             Kind::Uring(opts) => {
                 let handle = crate::runtime::Handle::current();
@@ -597,7 +597,7 @@ feature! {
                     feature = "io-uring",
                     feature = "rt",
                     feature = "fs",
-                    target_os = "linux"
+                    any(target_os = "linux", target_os = "runixos")
                 ))]
                 Kind::Uring(opts) => {
                     opts.mode(mode);
@@ -642,7 +642,7 @@ feature! {
                     feature = "io-uring",
                     feature = "rt",
                     feature = "fs",
-                    target_os = "linux"
+                    any(target_os = "linux", target_os = "runixos")
                 ))]
                 Kind::Uring(opts) => {
                     opts.custom_flags(flags);

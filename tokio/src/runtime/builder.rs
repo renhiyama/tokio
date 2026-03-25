@@ -361,7 +361,7 @@ impl Builder {
             feature = "io-uring",
             feature = "rt",
             feature = "fs",
-            target_os = "linux",
+            any(target_os = "linux", target_os = "runixos"),
         ))]
         self.enable_io_uring();
 
